@@ -1,0 +1,53 @@
+/* Basic look of normal HTML elements. */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text);
+  font: 16px/1.65 var(--font-text);
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+h1, h2, h3 { font-family: var(--font-sign); font-weight: 600; line-height: 1.08; color: var(--cream); text-wrap: balance; }
+h1 { font-size: clamp(38px, 5vw, 60px); }
+h2 { font-size: clamp(32px, 3.8vw, 46px); }
+h3 { font-size: 25px; }
+p { max-width: 62ch; text-wrap: pretty; }
+
+a { color: var(--amber-light); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+img { display: block; max-width: 100%; height: auto; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 3px solid var(--amber-light); outline-offset: 3px; }
+main:focus { outline: none; }
+
+kbd {
+  display: inline-block;
+  min-width: 2.1em;
+  padding: 3px 9px 5px;
+  border-radius: 4px;
+  background: var(--tile-top);
+  box-shadow: inset 0 -3px 0 #101310, 0 0 0 1px #4a504a;
+  color: var(--cream);
+  font: 700 14px/1.4 var(--font-text);
+  text-align: center;
+}
+
+/* For screen readers only. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 10; padding: 10px 16px; background: var(--amber); color: var(--black); }
+.skip-link:focus { top: 12px; }
+
+/* A full-width part of a page. */
+.band { padding: var(--band) var(--gutter); }
+.small-note { font-size: 14px; color: var(--muted); }

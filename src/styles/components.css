@@ -1,0 +1,152 @@
+/* Things used on more than one page. */
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 8px 24px 10px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--amber);
+  color: #17120a;
+  font: 600 22px/1.1 var(--font-sign);
+  text-align: center;
+  text-decoration: none;
+}
+.button:hover { background: var(--amber-light); }
+.button.is-quiet { background: transparent; box-shadow: inset 0 0 0 2px var(--amber); color: var(--amber-light); }
+.button.is-quiet:hover { background: #2a2214; }
+.button.is-danger { background: transparent; box-shadow: inset 0 0 0 2px #d2574d; color: #f3a29b; }
+.button.is-danger:hover { background: #321210; }
+
+/* Split-flap letters. --cell is the width of one tile. */
+.flaps { --cell: 22px; display: inline-flex; gap: calc(var(--cell) * 0.08); }
+.flap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: calc(var(--cell) * 1.36);
+  border-radius: calc(var(--cell) * 0.06);
+  background: linear-gradient(var(--tile-top) 50%, var(--tile-bottom) 50%);
+  color: var(--cream);
+  font: 600 calc(var(--cell) * 1.14)/1 var(--font-sign);
+  overflow: hidden;
+}
+.flap > span { translate: 0 -3%; }
+/* The gap between the two halves. */
+.flap::after { content: ''; position: absolute; inset: 50% 0 auto; height: max(1px, calc(var(--cell) * 0.03)); background: var(--black); }
+@media (prefers-reduced-motion: no-preference) {
+  main .flap { animation: flip 0.45s calc(var(--i) * 35ms) both ease-out; }
+  @keyframes flip { from { transform: perspective(300px) rotateX(-80deg); } to { transform: none; } }
+}
+
+/* Header: a wayfinding sign */
+.sign-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 14px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.sign-logo { display: flex; text-decoration: none; }
+.sign-logo .flaps { --cell: 21px; }
+.sign-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
+.sign-header nav a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--cream); font: 600 20px/1 var(--font-sign); text-decoration: none; }
+.sign-header nav a:hover, .sign-header nav a[aria-current] { color: var(--amber-light); }
+.sign-header nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--amber); }
+.gate { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 3px; background: var(--amber); color: #17120a; font-size: 19px; }
+.sign-header nav .staff-link { padding: 0 16px 2px; border-radius: 3px; box-shadow: inset 0 0 0 2px var(--amber); }
+.sign-header nav .staff-link:hover, .sign-header nav .staff-link[aria-current] { background: #2a2214; }
+
+/* Footer */
+.footer { padding: 40px var(--gutter) 48px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.footer-warning { color: var(--cream); font: 600 24px/1.2 var(--font-sign); }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; margin-top: 20px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.footer nav a { padding: 8px 0; }
+.footer-row p { padding: 8px 0; }
+
+/* Rubber stamp */
+.stamp {
+  position: absolute;
+  padding: 5px 14px 7px;
+  border: 3px solid var(--red);
+  border-radius: 4px;
+  outline: 1px solid var(--red);
+  outline-offset: 3px;
+  color: var(--red);
+  font: 600 27px/1 var(--font-sign);
+  text-transform: uppercase;
+  rotate: -8deg;
+}
+
+.barcode { display: block; width: 100%; height: 40px; fill: var(--ink); }
+
+/* Departure board */
+.board { margin: 0 var(--gutter); padding: clamp(18px, 2.4vw, 34px); border: 1px solid var(--line); background: #0e110e; }
+.board-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; padding-bottom: 14px; }
+.board-head h2 { font-size: 30px; }
+.board-head p { font-size: 14px; color: var(--muted); }
+.board-row {
+  display: grid;
+  grid-template-columns: 5.2em auto 1fr;
+  align-items: center;
+  gap: 8px clamp(12px, 3vw, 48px);
+  padding: 12px clamp(0px, 1.4vw, 18px);
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+a.board-row:hover, a.board-row:focus-visible { background: #3b2b11; }
+a.board-row:hover .flap { color: var(--amber-light); }
+.board .flaps { --cell: clamp(17px, 2.7vw, 38px); }
+.board-time, .board-status { font: 900 clamp(19px, 2.3vw, 30px)/1 var(--font-board); color: var(--amber); text-transform: uppercase; }
+.board-status.is-good { color: var(--good); }
+.board-row > .board-status { justify-self: end; }
+
+@media (max-width: 720px) {
+  .board-row { grid-template-columns: auto 1fr; }
+  .board-row .flaps { grid-column: 1 / -1; grid-row: 1; }
+}
+
+/* Keyboard keys in a list */
+.keys { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.keys-word { margin: 0 5px; font-size: 14px; color: var(--muted); }
+.key-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); column-gap: 56px; }
+.key-list > div { display: grid; grid-template-columns: minmax(0, 11.5em) 1fr; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+
+/* Numbered steps */
+.steps { list-style: none; counter-reset: step; display: grid; gap: 20px; }
+.steps li { counter-increment: step; display: block; position: relative; padding-left: 58px; max-width: 60ch; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
+  background: var(--amber);
+  color: #17120a;
+  font: 600 26px/1 var(--font-sign);
+}
+
+/* Text next to a picture */
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 80px); align-items: center; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+figcaption { padding-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+/* Answers after pressing a button */
+.message:not(:empty) { margin-top: 16px; padding: 12px 16px; background: #3b2b11; color: var(--cream); }
+
+/* Small phones: no gate letters, so the three links fit on one line. */
+@media (max-width: 480px) {
+  .sign-header nav { gap: 4px 20px; }
+  .sign-header .gate { display: none; }
+}
