@@ -4,17 +4,14 @@ import DepartureBoard from '../components/DepartureBoard.jsx'
 import FlapText from '../components/FlapText.jsx'
 import LightSwitches from '../components/LightSwitches.jsx'
 import Picture from '../components/Picture.jsx'
+import PlanetCarousel from '../components/PlanetCarousel.jsx'
 import TrailerSlot from '../components/TrailerSlot.jsx'
 import { usePageTitle } from '../components/usePageTitle.js'
 import { downloadReady } from '../config/site.js'
-import { inOurCare } from '../content/luggage.js'
 import { monsters } from '../content/monsters.js'
 import { pages } from '../content/pages.js'
 import heroOfficer from '../assets/images/hero-officer.webp'
 import lineup from '../assets/images/lineup.webp'
-import horz from '../assets/images/planet-horz.webp'
-import mirh from '../assets/images/planet-mirh.webp'
-import zor from '../assets/images/planet-zor.webp'
 
 function Hero() {
   return (
@@ -105,27 +102,6 @@ function YourJob() {
   )
 }
 
-function InOurCare() {
-  return (
-    <section className="care" aria-labelledby="care-title">
-      <h2 id="care-title">Items currently in our care</h2>
-      {/* tabIndex makes it possible to scroll the belt with the arrow keys. */}
-      <div className="belt" tabIndex={0} role="region" aria-labelledby="care-title">
-        <ul>
-          {inOurCare.map((item) => (
-            <li key={item.name} className="tag">
-              <Picture src={item.image} width={480} height={360} alt={item.name} />
-              <h3>{item.name}</h3>
-              <blockquote>“{item.quote}”</blockquote>
-              <Barcode text={item.name} />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
 function Chair() {
   return (
     <section className="band chair" aria-labelledby="chair-title">
@@ -169,12 +145,6 @@ function Colleagues() {
   )
 }
 
-const planets = [
-  { name: 'Horz', image: horz, text: 'Dark horror. Nullhaven Airport is here, and it is open.', alt: 'A grey concrete planet with a runway around it and suitcases on a belt.' },
-  { name: 'Mirh', image: mirh, text: 'Magic. You can look at it from the menu. Not further.', alt: 'A green and purple planet, cracked open, with bone hands around a suitcase.' },
-  { name: 'Zor', image: zor, text: 'Flat, and see-through. Also only from the menu.', alt: 'A flat disc like an airport X-ray, with a blue skull in the middle.' },
-]
-
 function Today() {
   return (
     <section className="band today" aria-labelledby="today-title">
@@ -186,15 +156,7 @@ function Today() {
         </p>
         <p>The game will be free. When there is something to download, it will be on this site.</p>
       </div>
-      <ul className="planets">
-        {planets.map((planet) => (
-          <li key={planet.name}>
-            <Picture src={planet.image} width={900} height={784} alt={planet.alt} />
-            <h3>{planet.name}</h3>
-            <p>{planet.text}</p>
-          </li>
-        ))}
-      </ul>
+      <PlanetCarousel />
     </section>
   )
 }
@@ -207,7 +169,6 @@ export default function Home() {
       <DepartureBoard />
       <TrailerSlot />
       <YourJob />
-      <InOurCare />
       <Chair />
       <Colleagues />
       <Today />

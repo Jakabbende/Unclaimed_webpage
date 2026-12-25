@@ -8,28 +8,20 @@ const rows = [
   { name: 'Trailer', to: '/#trailer', status: trailerReady ? 'Boarding' : 'Delayed', good: trailerReady },
   { name: 'Download', to: '/download', status: downloadReady ? 'Boarding' : 'Delayed', good: downloadReady },
   { name: 'Staff entrance', to: '/account', status: site.account.ready ? 'Open' : 'Closed', good: site.account.ready },
-  { name: 'Home', status: 'Cancelled' }, // a joke, so it is not a link
 ]
 
 const longest = Math.max(...rows.map((row) => row.name.length))
 
 function Row({ row }) {
-  const content = (
-    <>
+  return (
+    <Link className="board-row" to={row.to}>
       <span className="board-time" aria-hidden="true">0:00</span>
       <FlapText text={row.name} cells={longest} />
       <span className={row.good ? 'board-status is-good' : 'board-status'}>
         <span className="visually-hidden">, status: </span>
         {row.status}
       </span>
-    </>
-  )
-  return row.to ? (
-    <Link className="board-row" to={row.to}>
-      {content}
     </Link>
-  ) : (
-    <div className="board-row">{content}</div>
   )
 }
 

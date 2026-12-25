@@ -18,12 +18,23 @@ When you save a file, the page updates by itself. Stop it with Ctrl + C.
 |---|---|
 | Trailer, download link | `src/config/site.js` |
 | Monsters, luggage, items, keys | `src/content/` |
+| The three 3D planets | `src/content/planets.js` (texts, size), `src/components/planetScene.js` (turning, light) |
 | Colours and fonts | `src/styles/tokens.css` |
 | Other texts | `src/pages/` |
 | Pictures | `src/assets/images/` (small WebP copies, the originals stay in `Game/Pictures`) |
 
 **Trailer is ready:** put the YouTube id in `trailer.youtubeId`.
 **Game is ready:** fill in everything under `download`. The buttons and the board change by themselves.
+
+## When a planet in the game changes
+
+The files in `src/assets/models/` are copies of the planets in the main menu of the game. To make them again:
+
+1. Work in a **copy** of the Unity project. Put `tools/planets/WebExport.cs` in `Assets/WebExport/Editor/`.
+2. Make a folder `raw` next to that copy and start Unity with `-batchmode -executeMethod WebExport.Run`.
+3. Make a folder `tools` next to `raw`, put `pack.mjs` in it, and install `@gltf-transform/core`,
+   `@gltf-transform/functions`, `@gltf-transform/extensions`, `meshoptimizer` and `sharp` there.
+4. Run `node pack.mjs PATH-TO/WebPage/src/assets/models`.
 
 ## The login is not connected
 
